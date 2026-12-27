@@ -108,3 +108,25 @@ function inizializzaNewsletter() {
     form.reset();
   });
 }
+
+// MOBILE NAVIGATION MENU
+function inizializzaMenuMobile() {
+  const hamburger = document.getElementById("hamburger-btn");
+  const navLinks = document.getElementById("nav-links");
+  if (!hamburger || !navLinks) return;
+
+  hamburger.addEventListener("click", () => {
+    const aperto = navLinks.classList.toggle("open");
+    hamburger.classList.toggle("active", aperto);
+    hamburger.setAttribute("aria-expanded", aperto ? "true" : "false");
+  });
+
+  // Chiude automaticamente il menu quando si clicca su un link
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      hamburger.classList.remove("active");
+      hamburger.setAttribute("aria-expanded", "false");
+    });
+  });
+}

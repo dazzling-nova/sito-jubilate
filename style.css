@@ -11,6 +11,7 @@
   --badge-recent: #7a7f85;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --radius-btn: 4px; /* Unico valore per tutti i bottoni (cambialo in 999px se li preferisci a pillola) */
 }
 
 * {
@@ -28,6 +29,14 @@ body {
   background-color: var(--bg-page);
   color: var(--text-main);
   line-height: 1.6;
+}
+
+.btn,
+.btn-primary,
+.btn-outline,
+.nav-links a[href="#newsletter"],
+.form-row input[type="email"] {
+  border-radius: var(--radius-btn);
 }
 
 /* CONTENITORE CENTRATO PER IL FLOW VERTICALE */
@@ -510,6 +519,77 @@ body {
 }
 
 /* MEDIA QUERIES PER COMPATIBILITÀ TABLET E MOBILE */
+/* 3. Pulsante Hamburger (nascosto su desktop) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.4rem;
+  z-index: 101;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* Animazione "X" quando il menu è aperto */
+.hamburger.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* 4. Sostituisci le regole della navbar dentro @media (max-width: 600px) */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 1.25rem;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 1rem;
+    padding: 1.25rem 0 0.5rem;
+    margin-top: 0.75rem;
+    border-top: 1px solid #2e2c29;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a[href="#newsletter"] {
+    width: 100%;
+    max-width: 240px;
+    text-align: center;
+  }
+}
+
 @media (max-width: 820px) {
   .about-grid {
     grid-template-columns: 1fr;
