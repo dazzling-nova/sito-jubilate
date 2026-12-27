@@ -36,11 +36,11 @@
       <span></span>
     </button>
 
-    <nav class="nav-links" aria-label="Navigazione principale">
+    <nav class="nav-links" id="nav-links" aria-label="Navigazione principale">
       <a href="#home">Home</a>
+      <a href="#about">About</a>
       <a href="#eventi">Eventi</a>
       <a href="#galleria">Galleria Fotografica</a>
-      <a href="#about">About</a>
       <a href="#newsletter">Newsletter</a>
     </nav>
   </header>
@@ -64,7 +64,7 @@
       <div class="container about-grid">
         <div class="about-image">
           <img
-            src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80"
+            src="https://images.unsplash.com/photo-1763627516727-2ca3e324fa59?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
             alt="Il Coro Jubilate Città Studi in concerto"
           />
         </div>
@@ -172,35 +172,10 @@
           Iscriviti alla newsletter del Coro Jubilate Città Studi per ricevere in
           anteprima date e programmi dei concerti.
         </p>
+                    <iframe width="540" height="305" src="https://0c5f9556.sibforms.com/v2/serve/MUIFAPy-c9mt2SYRoZYDAxIPgK5b2dNARK52BYIGlx2h8uvGNq-vI0Ylqu1JN_m0pViLfCplHxsbKawa6pCv2uzjtsO5uwS62TiqLuCKlsbpSGeJy_1yurJ_aO5OVYTx1owURQUMW-ue2GxKx341sAuaK1N7GaL-eOHaCltAimo3SsXiJN6KYQra_73iEn1M7rkhrftwTaPFK-xJqQ==" frameborder="0" scrolling="auto" allowfullscreen style="display: block;margin-left: auto;margin-right: auto;max-width: 100%;"></iframe>
 
-        <!--
-          ================================================================
-          INTEGRAZIONE BREVO:
-          Quando hai creato il modulo su Brevo (Contatti > Moduli > Condividi),
-          puoi sostituire l'intero <form> qui sotto con il codice HTML o iFrame
-          generato da Brevo.
-          ================================================================
-        -->
-        <form id="newsletter-form" class="newsletter-form">
-          <div class="form-row">
-            <input
-              type="email"
-              id="newsletter-email"
-              placeholder="La tua email"
-              required
-              aria-label="Indirizzo email"
-            />
-            <button type="submit" class="btn btn-primary">Iscriviti</button>
-          </div>
-          <label class="gdpr-label">
-            <input type="checkbox" id="gdpr-consent" required />
-            <span>
-              Accetto di ricevere aggiornamenti sui concerti del Coro Jubilate Città Studi
-              e dichiaro di aver letto l'<a href="#privacy">Informativa sulla Privacy (GDPR)</a>.
-            </span>
-          </label>
-          <p id="newsletter-feedback" class="feedback-message" aria-live="polite"></p>
-        </form>
+
+
       </div>
     </section>
 
@@ -225,6 +200,20 @@
       <p id="modal-programma" class="modal-desc"></p>
       <p id="modal-ingresso" class="modal-ingresso"></p>
     </div>
+  </div>
+
+<!-- LIGHTBOX / CAROUSEL GALLERIA -->
+  <div id="lightbox" class="lightbox" hidden aria-hidden="true">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Chiudi">×</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Foto precedente">❮</button>
+
+    <figure class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Foto successiva">❯</button>
   </div>
 
   <!-- Collegamento al file JavaScript separato -->

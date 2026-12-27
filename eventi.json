@@ -1,22 +1,68 @@
 [
     {
         "id": 1,
-        "titolo": "Concerto di Natale",
-        "data": "2026-12-30",
-        "dataLeggibile": "30 Dicembre 2026",
-        "ora": "21:00",
-        "luogo": "Chiesa di San Marco",
-        "programma": "Brani sacri e tradizionali della polifonia natalizia europea con accompagnamento d'organo.",
-        "ingresso": "Ingresso libero fino a esaurimento posti"
+        "titolo": "Concerto di Primavera",
+        "data": "2027-04-18",
+        "dataLeggibile": "18 Aprile 2027",
+        "ora": "20:30",
+        "luogo": "Auditorium Città Studi, Milano",
+        "programma": "Un viaggio musicale tra polifonia rinascimentale e armonie corali contemporanee per salutare la nuova stagione.",
+        "brani": [
+            "O Primavera – C. Monteverdi",
+            "Il Bianco e Dolce Cigno – J. Arcadelt",
+            "Ave Verum Corpus – W. A. Mozart",
+            "Northern Lights – O. Gjeilo",
+            "La Montanara – T. Ortelli"
+        ],
+        "ingresso": "Ingresso libero con prenotazione consigliata"
     },
     {
         "id": 2,
+        "titolo": "Concerto dell'Epifania",
+        "data": "2027-01-06",
+        "dataLeggibile": "6 Gennaio 2027",
+        "ora": "17:00",
+        "luogo": "Chiesa di San Marco, Milano",
+        "programma": "Canti tradizionali natalizi e mottetti sacri della tradizione europea con accompagnamento d'organo.",
+        "brani": [
+            "Adeste Fideles – J. F. Wade",
+            "Stille Nacht – F. X. Gruber",
+            "O Magnum Mysterium – T. L. de Victoria",
+            "Cantique de Noël – A. Adam",
+            "Tu scendi dalle stelle – A. M. de' Liguori"
+        ],
+        "ingresso": "Ingresso libero fino a esaurimento posti"
+    },
+    {
+        "id": 3,
         "titolo": "Rassegna d'Autunno",
         "data": "2026-11-15",
         "dataLeggibile": "15 Novembre 2026",
         "ora": "20:30",
         "luogo": "Auditorium Comunale",
         "programma": "Serata dedicata ai mottetti rinascimentali e ai brani corali del Novecento.",
+        "brani": [
+            "Sicut Cervus – G. P. da Palestrina",
+            "Locus Iste – A. Bruckner",
+            "Signore delle Cime – B. De Marzi",
+            "Ubi Caritas – M. Duruflé"
+        ],
+        "ingresso": "Evento concluso"
+    },
+    {
+        "id": 4,
+        "titolo": "Notte Corale d'Estate",
+        "data": "2026-06-21",
+        "dataLeggibile": "21 Giugno 2026",
+        "ora": "21:00",
+        "luogo": "Cortile della Biblioteca, Città Studi",
+        "programma": "Concerto all'aperto in occasione della Festa della Musica, con un repertorio leggero, spiritual e tradizionale.",
+        "brani": [
+            "Va, pensiero – G. Verdi",
+            "Deep River – Spiritual tradizionale",
+            "Canto della sera – Harm. B. De Marzi",
+            "Nel blu dipinto di blu – D. Modugno (arr. corale)"
+        ],
         "ingresso": "Evento concluso"
     }
 ]

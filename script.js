@@ -1,7 +1,20 @@
 document.addEventListener("DOMContentLoaded", () => {
-  caricaEventi();
-  inizializzaModale();
-  inizializzaNewsletter();
+  inizializzaMenuMobile();
+
+  // Se siamo nella home page (c'è #eventi-container) carica la griglia
+  if (document.getElementById("eventi-container")) {
+    caricaEventi();
+  }
+
+  // Se siamo nella pagina dedicata (c'è #evento-dettaglio) carica il singolo concerto
+  if (document.getElementById("evento-dettaglio")) {
+    caricaDettaglioEvento();
+  }
+
+    // Attiva il carousel se nella pagina è presente la galleria
+  if (document.getElementById("lightbox")) {
+    inizializzaLightbox();
+  }
 });
 
 async function caricaEventi() {
@@ -9,27 +22,23 @@ async function caricaEventi() {
 
   try {
     const response = await fetch("eventi.json");
-    if (!response.ok) {
-      throw new Error("Impossibile caricare il file eventi.json");
-    }
+    if (!response.ok) throw new Error("Errore nel caricamento di eventi.json");
 
     const eventi = await response.json();
     const oggi = new Date();
     oggi.setHours(0, 0, 0, 0);
 
-    // Ordina gli eventi dalla data più recente/futura alla più vecchia
     eventi.sort((a, b) => new Date(b.data) - new Date(a.data));
-
     container.innerHTML = "";
 
     eventi.forEach((evento) => {
       const dataEvento = new Date(evento.data);
       const isProssimo = dataEvento >= oggi;
 
-      const card = document.createElement("article");
+      // La scheda ora è un link <a> che punta alla pagina dedicata
+      const card = document.createElement("a");
       card.className = `event-card ${isProssimo ? "prossimo" : "recente"}`;
-      card.setAttribute("tabindex", "0");
-      card.setAttribute("role", "button");
+      card.href = `evento.html?id=${encodeURIComponent(evento.id)}`;
 
       card.innerHTML = `
         <span class="badge ${isProssimo ? "badge-prossimo" : "badge-recente"}">
@@ -38,78 +47,82 @@ async function caricaEventi() {
         <h3>${evento.titolo}</h3>
         <p class="event-date">${evento.dataLeggibile}</p>
         <p class="event-meta">Ore ${evento.ora} · ${evento.luogo}</p>
+        <span class="event-toggle-hint">Vedi programma e scaletta →</span>
       `;
-
-      const apri = () => apriModale(evento, isProssimo);
-      card.addEventListener("click", apri);
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          apri();
-        }
-      });
 
       container.appendChild(card);
     });
   } catch (error) {
     container.innerHTML =
-      '<p class="loading-text">Impossibile caricare gli eventi al momento. Apri il sito tramite un server locale (es. Live Server) per leggere eventi.json.</p>';
+      '<p class="loading-text">Impossibile caricare gli eventi al momento.</p>';
     console.error(error);
   }
 }
 
-function inizializzaModale() {
-  const modal = document.getElementById("evento-modal");
-  const closeBtn = document.getElementById("modal-close");
-  const backdrop = document.getElementById("modal-backdrop");
+async function caricaDettaglioEvento() {
+  const container = document.getElementById("evento-dettaglio");
+  const params = new URLSearchParams(window.location.search);
+  const eventId = params.get("id");
 
-  const chiudi = () => {
-    modal.hidden = true;
-  };
+  if (!eventId) {
+    container.innerHTML =
+      '<p class="loading-text">Evento non specificato. <a href="index.html#eventi">Torna agli eventi</a>.</p>';
+    return;
+  }
 
-  closeBtn.addEventListener("click", chiudi);
-  backdrop.addEventListener("click", chiudi);
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !modal.hidden) {
-      chiudi();
+  try {
+    const response = await fetch("eventi.json");
+    if (!response.ok) throw new Error("Errore nel caricamento di eventi.json");
+
+    const eventi = await response.json();
+    const evento = eventi.find((e) => String(e.id) === String(eventId));
+
+    if (!evento) {
+      container.innerHTML =
+        '<p class="loading-text">Concerto non trovato. <a href="index.html#eventi">Torna agli eventi</a>.</p>';
+      return;
     }
-  });
+
+    const oggi = new Date();
+    oggi.setHours(0, 0, 0, 0);
+    const isProssimo = new Date(evento.data) >= oggi;
+
+    // Aggiorna il titolo della scheda del browser
+    document.title = `${evento.titolo} - Coro Jubilate Città Studi`;
+
+    const listaBraniHtml =
+      evento.brani && evento.brani.length > 0
+        ? `<div class="event-songs">
+             <h2>Scaletta del concerto</h2>
+             <ul>
+               ${evento.brani
+                 .map((brano, i) => `<li><span class="song-num">${i + 1}.</span> ${brano}</li>`)
+                 .join("")}
+             </ul>
+           </div>`
+        : "";
+
+    container.innerHTML = `
+      <span class="badge ${isProssimo ? "badge-prossimo" : "badge-recente"}">
+        ${isProssimo ? "Prossimo Evento" : "Recente"}
+      </span>
+      <h1>${evento.titolo}</h1>
+      <div class="detail-meta-grid">
+        <p><strong>Data:</strong> ${evento.dataLeggibile}</p>
+        <p><strong>Orario:</strong> Ore ${evento.ora}</p>
+        <p><strong>Luogo:</strong> ${evento.luogo}</p>
+        <p><strong>Ingresso:</strong> <span class="event-ingresso">${evento.ingresso}</span></p>
+      </div>
+      <p class="detail-desc">${evento.programma}</p>
+      ${listaBraniHtml}
+    `;
+  } catch (error) {
+    container.innerHTML =
+      '<p class="loading-text">Errore nel caricamento dei dettagli del concerto.</p>';
+    console.error(error);
+  }
 }
 
-function apriModale(evento, isProssimo) {
-  const modal = document.getElementById("evento-modal");
-  const badge = document.getElementById("modal-badge");
-
-  badge.textContent = isProssimo ? "Prossimo Evento" : "Recente";
-  badge.className = `badge ${isProssimo ? "badge-prossimo" : "badge-recente"}`;
-
-  document.getElementById("modal-titolo").textContent = evento.titolo;
-  document.getElementById("modal-data").textContent = `${evento.dataLeggibile} - Ore ${evento.ora}`;
-  document.getElementById("modal-luogo").textContent = `Luogo: ${evento.luogo}`;
-  document.getElementById("modal-programma").textContent = evento.programma;
-  document.getElementById("modal-ingresso").textContent = evento.ingresso;
-
-  modal.hidden = false;
-}
-
-function inizializzaNewsletter() {
-  const form = document.getElementById("newsletter-form");
-  if (!form) return;
-
-  const feedback = document.getElementById("newsletter-feedback");
-  const emailInput = document.getElementById("newsletter-email");
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const email = emailInput.value.trim();
-    if (!email) return;
-
-    feedback.textContent = `Grazie! Abbiamo registrato ${email} (collega il modulo HTML/iFrame di Brevo per l'invio reale).`;
-    form.reset();
-  });
-}
-
-// MOBILE NAVIGATION MENU
 function inizializzaMenuMobile() {
   const hamburger = document.getElementById("hamburger-btn");
   const navLinks = document.getElementById("nav-links");
@@ -121,12 +134,68 @@ function inizializzaMenuMobile() {
     hamburger.setAttribute("aria-expanded", aperto ? "true" : "false");
   });
 
-  // Chiude automaticamente il menu quando si clicca su un link
   navLinks.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
       navLinks.classList.remove("open");
       hamburger.classList.remove("active");
       hamburger.setAttribute("aria-expanded", "false");
     });
+  });
+}
+
+// LIGHTBOX CAROUSEL
+function inizializzaLightbox() {
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const closeBtn = document.getElementById("lightbox-close");
+  const backdrop = document.getElementById("lightbox-backdrop");
+  const prevBtn = document.getElementById("lightbox-prev");
+  const nextBtn = document.getElementById("lightbox-next");
+
+  const items = Array.from(document.querySelectorAll(".gallery-item img"));
+  if (items.length === 0) return;
+
+  let indiceCorrente = 0;
+
+  const mostraFoto = (indice) => {
+    // Ciclo continuo: dopo l'ultima foto si torna alla prima e viceversa
+    indiceCorrente = (indice + items.length) % items.length;
+    const img = items[indiceCorrente];
+    const figure = img.closest("figure");
+    const caption = figure ? figure.querySelector("figcaption") : null;
+
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightboxCaption.textContent = caption ? caption.textContent : img.alt;
+  };
+
+  const apri = (indice) => {
+    mostraFoto(indice);
+    lightbox.hidden = false;
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden"; // Blocca lo scorrimento sotto
+  };
+
+  const chiudi = () => {
+    lightbox.hidden = true;
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  };
+
+  items.forEach((img, index) => {
+    img.addEventListener("click", () => apri(index));
+  });
+
+  closeBtn.addEventListener("click", chiudi);
+  backdrop.addEventListener("click", chiudi);
+  prevBtn.addEventListener("click", () => mostraFoto(indiceCorrente - 1));
+  nextBtn.addEventListener("click", () => mostraFoto(indiceCorrente + 1));
+
+  document.addEventListener("keydown", (e) => {
+    if (lightbox.hidden) return;
+    if (e.key === "Escape") chiudi();
+    if (e.key === "ArrowLeft") mostraFoto(indiceCorrente - 1);
+    if (e.key === "ArrowRight") mostraFoto(indiceCorrente + 1);
   });
 }
