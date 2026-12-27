@@ -1,0 +1,22 @@
+[
+    {
+        "id": 1,
+        "titolo": "Concerto di Natale",
+        "data": "2026-12-30",
+        "dataLeggibile": "30 Dicembre 2026",
+        "ora": "21:00",
+        "luogo": "Chiesa di San Marco",
+        "programma": "Brani sacri e tradizionali della polifonia natalizia europea con accompagnamento d'organo.",
+        "ingresso": "Ingresso libero fino a esaurimento posti"
+    },
+    {
+        "id": 2,
+        "titolo": "Rassegna d'Autunno",
+        "data": "2026-11-15",
+        "dataLeggibile": "15 Novembre 2026",
+        "ora": "20:30",
+        "luogo": "Auditorium Comunale",
+        "programma": "Serata dedicata ai mottetti rinascimentali e ai brani corali del Novecento.",
+        "ingresso": "Evento concluso"
+    }
+]

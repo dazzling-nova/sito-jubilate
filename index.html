@@ -1,681 +1,219 @@
 <!DOCTYPE html>
 <html lang="it">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Coro Jubilate</title>
-        <link href="styles.css" rel="stylesheet">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coro Jubilate Città Studi</title>
+  <!-- Font classici ed eleganti da Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Collegamento al file CSS separato -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
 
-        <!-- Tailwind CSS via CDN -->
-        <script src="https://cdn.tailwindcss.com"></script>
+  <!-- BARRA DI NAVIGAZIONE -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-symbol">𝄞</span>
+      <span class="logo-text">Jubilate Città Studi</span>
+    </div>
+    <nav class="nav-links" aria-label="Navigazione principale">
+      <a href="#home">Home</a>
+      <a href="#eventi">Eventi</a>
+      <a href="#galleria">Galleria Fotografica</a>
+      <a href="#about">About</a>
+      <a href="#newsletter">Newsletter</a>
+    </nav>
+  </header>
 
-        <!-- Configurazione Palette e Font personalizzati -->
-        <script>
-            tailwind.config = {
-            theme: {
-                extend: {
-                colors: {
-                    ivory: '#FAF9F6',
-                    ivoryDark: '#F2EFE9',
-                    charcoal: '#1A1A1A',
-                    warmGray: '#555555',
-                    crimson: {
-                    DEFAULT: '#A61C24',
-                    dark: '#801319',
-                    light: '#FDF2F2',
-                    border: '#E5B8BB'
-                    }
-                },
-                fontFamily: {
-                    serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                    sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
-                }
-                }
-            }
-            };
-        </script>
-    </head>
-    <body class="bg-ivory text-charcoal antialiased selection:bg-crimson selection:text-white">
+  <!-- CONTENUTO PRINCIPALE A FLOW VERTICALE -->
+  <main id="home">
 
-        <!-- =========================================================
-            1. BARRA DI NAVIGAZIONE (NAVBAR STICKY)
-        ========================================================== -->
-        <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-stone-200/80 transition-all">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                
-                <!-- Logo / Nome del Coro -->
-                <a href="#home" class="flex items-center gap-3 group focus:outline-none">
-                <!-- Emblema SVG minimalista: diapason e nastro rosso -->
-                <div class="w-10 h-10 rounded-full bg-crimson flex items-center justify-center text-white shadow-sm group-hover:bg-crimson-dark transition-colors">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 18V5l12-2v13"></path>
-                    <circle cx="6" cy="18" r="3"></circle>
-                    <circle cx="18" cy="16" r="3"></circle>
-                    </svg>
-                </div>
-                <div>
-                    <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-charcoal block leading-none">
-                    Armonia Cremisi
-                    </span>
-                    <span class="text-[11px] uppercase tracking-[0.2em] text-warmGray font-medium block mt-0.5">
-                    Coro Polifonico
-                    </span>
-                </div>
-                </a>
-
-                <!-- Navigazione Desktop -->
-                <nav class="hidden md:flex items-center gap-8" aria-label="Menu principale">
-                <a href="#home" class="nav-link text-sm font-medium text-charcoal hover:text-crimson transition-colors">
-                    Home
-                </a>
-                <a href="#eventi" class="nav-link text-sm font-medium text-charcoal hover:text-crimson transition-colors">
-                    Eventi
-                </a>
-                <a href="#about" class="nav-link text-sm font-medium text-charcoal hover:text-crimson transition-colors">
-                    About
-                </a>
-                </nav>
-
-                <!-- Pulsante CTA Newsletter Desktop -->
-                <div class="hidden md:flex items-center">
-                <button
-                    type="button"
-                    onclick="scrollToNewsletter()"
-                    class="inline-flex items-center gap-2 bg-crimson hover:bg-crimson-dark text-white text-sm font-medium px-5 py-2.5 rounded-full shadow-sm hover:shadow transition-all cursor-pointer"
-                >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                    Iscriviti alla Newsletter
-                </button>
-                </div>
-
-                <!-- Bottone Hamburger Mobile -->
-                <div class="md:hidden flex items-center">
-                <button
-                    id="mobile-menu-btn"
-                    type="button"
-                    aria-label="Apri menu di navigazione"
-                    aria-expanded="false"
-                    class="p-2.5 rounded-lg text-charcoal hover:bg-stone-200/60 focus:outline-none transition-colors"
-                >
-                    <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
-                    <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-                </div>
-            </div>
-            </div>
-
-            <!-- Menu Tendina Mobile -->
-            <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-stone-200 px-4 pt-3 pb-6 shadow-lg">
-            <div class="flex flex-col space-y-3">
-                <a href="#home" class="mobile-nav-link px-3 py-2.5 rounded-lg text-base font-medium text-charcoal hover:bg-ivory hover:text-crimson">
-                Home
-                </a>
-                <a href="#eventi" class="mobile-nav-link px-3 py-2.5 rounded-lg text-base font-medium text-charcoal hover:bg-ivory hover:text-crimson">
-                Eventi
-                </a>
-                <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-lg text-base font-medium text-charcoal hover:bg-ivory hover:text-crimson">
-                About
-                </a>
-                <div class="pt-2 border-t border-stone-100">
-                <button
-                    type="button"
-                    onclick="scrollToNewsletter(true)"
-                    class="w-full flex items-center justify-center gap-2 bg-crimson hover:bg-crimson-dark text-white text-sm font-semibold px-5 py-3 rounded-full shadow-sm transition-colors"
-                >
-                    Iscriviti alla Newsletter
-                </button>
-                </div>
-            </div>
-            </div>
-        </header>
-
-        <main>
-            <!-- =========================================================
-                2. HERO SECTION (HOME)
-            ========================================================== -->
-            <section id="home" class="relative overflow-hidden bg-charcoal text-white">
-            <!-- Immagine di sfondo a tema sala da concerto / musica classica -->
-            <div class="absolute inset-0">
-                <img
-                src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=1920&q=80"
-                alt="Spartiti musicali e atmosfera da concerto"
-                onerror="this.src='https://placehold.co/1920x1080/1A1A1A/FAF9F6?text=Coro+Polifonico+Armonia+Cremisi'"
-                class="w-full h-full object-cover object-center opacity-40"
-                />
-                <!-- Sfumatura scura elegante per garantire massima leggibilità -->
-                <div class="absolute inset-0 bg-gradient-to-r from-charcoal/95 via-charcoal/80 to-charcoal/50"></div>
-            </div>
-
-            <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
-                <div class="max-w-2xl">
-                <!-- Occhiello -->
-                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm mb-6">
-                    <span class="w-2 h-2 rounded-full bg-crimson"></span>
-                    <span class="text-xs uppercase tracking-[0.18em] text-stone-200 font-medium">
-                    Stagione Concertistica 2026 / 2027
-                    </span>
-                </div>
-
-                <!-- Titolo Emozionale -->
-                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight text-white mb-6">
-                    Voci unite dall’armonia, legate da un <span class="italic text-red-400">filo rosso</span>.
-                </h1>
-
-                <!-- Sottotitolo -->
-                <p class="text-base sm:text-lg text-stone-200/90 leading-relaxed mb-8 font-normal">
-                    Dal repertorio rinascimentale alle pagine contemporanee: portiamo sul palco la bellezza del canto corale polifonico, riconoscibili dal nostro segno distintivo — il foulard e la cravatta rosso cremisi.
-                </p>
-
-                <!-- Pulsanti d'Azione -->
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                    <a
-                    href="#eventi"
-                    class="inline-flex items-center justify-center gap-2 bg-crimson hover:bg-crimson-dark text-white font-medium text-sm sm:text-base px-7 py-3.5 rounded-full shadow-md transition-all"
-                    >
-                    Prossimi Concerti
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                    </svg>
-                    </a>
-                    <a
-                    href="#about"
-                    class="inline-flex items-center justify-center gap-2 bg-transparent hover:bg-white/10 text-white border border-white/40 font-medium text-sm sm:text-base px-7 py-3.5 rounded-full transition-all"
-                    >
-                    Scopri il Coro
-                    </a>
-                </div>
-                </div>
-
-                <!-- Card Highlight: Prossimo Appuntamento in Evidenza -->
-                <div class="mt-14 lg:mt-16 bg-white/95 text-charcoal rounded-2xl p-5 sm:p-6 shadow-xl border-l-4 border-crimson max-w-3xl backdrop-blur-md">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="flex items-start sm:items-center gap-4">
-                    <div class="bg-crimson-light border border-crimson-border text-crimson rounded-xl px-4 py-2.5 text-center shrink-0">
-                        <span class="block font-serif text-2xl font-bold leading-none">20</span>
-                        <span class="block text-[11px] uppercase tracking-wider font-semibold mt-1">Dic 2026</span>
-                    </div>
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-crimson">
-                        Prossimo Appuntamento in Evidenza
-                        </span>
-                        <h2 class="font-serif text-xl sm:text-2xl font-bold text-charcoal leading-snug">
-                        Concerto di Natale: Luce nella Notte
-                        </h2>
-                        <p class="text-sm text-warmGray mt-0.5">
-                        Chiesa di San Marco, Milano • Ore 21:00 — Ingresso libero
-                        </p>
-                    </div>
-                    </div>
-                    <div class="shrink-0">
-                    <button
-                        type="button"
-                        onclick="openEventModal(0)"
-                        class="w-full sm:w-auto text-sm font-semibold text-crimson hover:text-crimson-dark underline underline-offset-4 px-2 py-1.5 cursor-pointer"
-                    >
-                        Programma &amp; Info &rarr;
-                    </button>
-                    </div>
-                </div>
-                </div>
-            </div>
-            </section>
-
-            <!-- =========================================================
-                3. SEZIONE EVENTI (PROSSIMI E RECENTI)
-            ========================================================== -->
-            <section id="eventi" class="py-20 sm:py-24 bg-ivory">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                
-                <!-- Intestazione Sezione + Filtri -->
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-                <div>
-                    <span class="text-xs uppercase tracking-[0.2em] text-crimson font-semibold block mb-2">
-                    Calendario &amp; Archivio
-                    </span>
-                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal">
-                    I Nostri Concerti
-                    </h2>
-                    <div class="ribbon-divider mt-4"></div>
-                </div>
-
-                <!-- Controlli Tab / Filtro Interattivo -->
-                <div class="inline-flex p-1.5 rounded-full bg-ivoryDark border border-stone-200/90 self-start md:self-auto" role="tablist" aria-label="Filtra eventi">
-                    <button
-                    type="button"
-                    data-filter="tutti"
-                    class="filter-btn active px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-crimson text-white shadow-sm cursor-pointer"
-                    >
-                    Tutti gli Eventi
-                    </button>
-                    <button
-                    type="button"
-                    data-filter="futuri"
-                    class="filter-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-warmGray hover:text-charcoal transition-all cursor-pointer"
-                    >
-                    Prossimi Eventi
-                    </button>
-                    <button
-                    type="button"
-                    data-filter="recenti"
-                    class="filter-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-warmGray hover:text-charcoal transition-all cursor-pointer"
-                    >
-                    Eventi Recenti
-                    </button>
-                </div>
-                </div>
-
-                <!-- Griglia Schede Eventi (popolata dinamicamente via JS per facilità di aggiornamento) -->
-                <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                <!-- Le card vengono generate dallo script in fondo alla pagina -->
-                </div>
-
-                <!-- Nota informativa per chi vuole ricevere aggiornamenti -->
-                <div class="mt-12 text-center">
-                <p class="text-sm text-warmGray">
-                    Vuoi ricevere le locandine e le date dei prossimi concerti direttamente via email?
-                    <button
-                    type="button"
-                    onclick="scrollToNewsletter()"
-                    class="text-crimson font-semibold hover:text-crimson-dark underline underline-offset-4 ml-1 cursor-pointer"
-                    >
-                    Iscriviti alla nostra newsletter
-                    </button>
-                </p>
-                </div>
-            </div>
-            </section>
-
-            <!-- =========================================================
-                4. SEZIONE ABOUT (IL CORO E IL SEGNO DEL ROSSO)
-            ========================================================== -->
-            <section id="about" class="py-20 sm:py-24 bg-white border-y border-stone-200/80">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-                
-                <!-- Colonna Sinistra: Composizione Fotografica -->
-                <div class="lg:col-span-5 relative">
-                    <div class="relative rounded-2xl overflow-hidden shadow-lg border border-stone-200 aspect-[4/5]">
-                    <img
-                        src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=900&q=80"
-                        alt="Esibizione del coro in sala da concerto"
-                        onerror="this.src='https://placehold.co/800x1000/F2EFE9/A61C24?text=Coro+Armonia+Cremisi'"
-                        class="w-full h-full object-cover"
-                    />
-                    <!-- Overlay delicato in basso -->
-                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/85 via-charcoal/40 to-transparent p-6 text-white">
-                        <p class="font-serif italic text-lg leading-snug">
-                        “Cantare insieme significa accordare non solo le voci, ma anche il respiro.”
-                        </p>
-                    </div>
-                    </div>
-
-                    <!-- Riquadro sovrapposto dedicato al Segno del Rosso -->
-                    <div class="mt-6 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-6 bg-ivory border border-crimson-border rounded-2xl p-5 shadow-md max-w-xs">
-                    <div class="flex items-center gap-2.5 mb-2">
-                        <span class="w-3 h-3 rounded-full bg-crimson shrink-0"></span>
-                        <span class="text-xs uppercase tracking-wider font-bold text-crimson">
-                        Il Nostro Segno Distintivo
-                        </span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-charcoal leading-relaxed">
-                        In ogni concerto, l’abito nero da sera è illuminato da un dettaglio rosso cremisi: il <strong>foulard</strong> per le donne e la <strong>cravatta</strong> per gli uomini.
-                    </p>
-                    </div>
-                </div>
-
-                <!-- Colonna Destra: Storia, Identità e Numeri -->
-                <div class="lg:col-span-7 lg:pl-4">
-                    <span class="text-xs uppercase tracking-[0.2em] text-crimson font-semibold block mb-2">
-                    Chi Siamo
-                    </span>
-                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal leading-tight">
-                    Tradizione polifonica e spirito di comunità dal 2012.
-                    </h2>
-                    <div class="ribbon-divider my-5"></div>
-
-                    <div class="space-y-4 text-warmGray text-base leading-relaxed">
-                    <p>
-                        Nato nel 2012 dall’incontro di appassionati di musica corale, il <strong class="text-charcoal font-semibold">Coro Polifonico Armonia Cremisi</strong> riunisce oltre trentacinque coristi accomunati dal desiderio di esplorare le sfumature della voce umana a cappella e con accompagnamento strumentale.
-                    </p>
-                    <p>
-                        Il nostro repertorio spazia dalla polifonia sacra e profana del Rinascimento fino alle composizioni corali del Novecento e contemporanee, con particolare attenzione alla valorizzazione delle acustiche di chiese, chiostri e teatri storici.
-                    </p>
-                    <p>
-                        Il <strong class="text-crimson font-semibold">rosso cremisi</strong> che indossiamo sul palco — nel foulard delle coriste e nella cravatta dei coristi — rappresenta il battito condiviso della musica, l’eleganza della tradizione e il legame umano che unisce ogni sezione vocale.
-                    </p>
-                    </div>
-
-                    <!-- 3 Indicatori Chiave -->
-                    <div class="grid grid-cols-3 gap-4 sm:gap-6 my-8 py-6 border-y border-stone-200">
-                    <div>
-                        <span class="font-serif text-3xl sm:text-4xl font-bold text-crimson block">38</span>
-                        <span class="text-xs sm:text-sm text-warmGray font-medium">Voci nell’organico</span>
-                    </div>
-                    <div>
-                        <span class="font-serif text-3xl sm:text-4xl font-bold text-charcoal block">2012</span>
-                        <span class="text-xs sm:text-sm text-warmGray font-medium">Anno di fondazione</span>
-                    </div>
-                    <div>
-                        <span class="font-serif text-3xl sm:text-4xl font-bold text-charcoal block">4</span>
-                        <span class="text-xs sm:text-sm text-warmGray font-medium">Sezioni (S, C, T, B)</span>
-                    </div>
-                    </div>
-
-                    <!-- Riquadro Direttore del Coro -->
-                    <div class="bg-ivory rounded-2xl p-5 sm:p-6 border border-stone-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <span class="text-[11px] uppercase tracking-widest text-crimson font-semibold block">
-                        Direzione Artistica
-                        </span>
-                        <h3 class="font-serif text-2xl font-bold text-charcoal mt-0.5">
-                        M° Lorenzo Valenti
-                        </h3>
-                        <p class="text-sm text-warmGray mt-1">
-                        Diplomato in Direzione di Coro e Composizione, guida l’ensemble dal 2016 curando la ricerca timbrica e i programmi monografici.
-                        </p>
-                    </div>
-                    </div>
-                </div>
-
-                </div>
-            </div>
-            </section>
-
-            <!-- =========================================================
-                5. SEZIONE NEWSLETTER IN FONDO ALLA HOME (PRONTO PER BREVO)
-            ========================================================== -->
-            <section id="newsletter" class="py-20 sm:py-24 bg-ivory">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                
-                <div class="bg-white rounded-3xl shadow-xl border border-stone-200/90 overflow-hidden">
-                <!-- Barra decorativa superiore rosso cremisi -->
-                <div class="h-2 bg-crimson w-full"></div>
-
-                <div class="p-8 sm:p-12 lg:p-14">
-                    <div class="text-center max-w-2xl mx-auto mb-8">
-                    <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-crimson-light text-crimson mb-4">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                        </svg>
-                    </div>
-                    <span class="text-xs uppercase tracking-[0.2em] text-crimson font-semibold block mb-2">
-                        Resta in Ascolto
-                    </span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
-                        Iscriviti alla Newsletter del Coro
-                    </h2>
-                    <p class="text-warmGray text-sm sm:text-base mt-3 leading-relaxed">
-                        Ricevi in anteprima le date dei prossimi concerti, i programmi di sala e gli inviti alle rassegne corali. Nessuno spam, solo musica (massimo 1–2 comunicazioni al mese).
-                    </p>
-                    </div>
-
-                    <!-- =====================================================================
-                        INTEGRAZIONE BREVO:
-                        Se preferisci usare l'iFrame/HTML diretto generato da Brevo
-                        (Contatti > Moduli > Condividi > Incorpora), ti basta sostituire
-                        il <form id="brevo-newsletter-form"> qui sotto con il codice di Brevo.
-                    ====================================================================== -->
-                    <form id="brevo-newsletter-form" class="max-w-xl mx-auto space-y-5" novalidate>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <!-- Campo Nome -->
-                        <div>
-                        <label for="nl-nome" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
-                            Nome
-                        </label>
-                        <input
-                            type="text"
-                            id="nl-nome"
-                            name="FIRSTNAME"
-                            placeholder="Es. Giulia"
-                            class="w-full px-4 py-3 rounded-xl bg-ivory border border-stone-300 text-charcoal placeholder-stone-400 text-sm focus:outline-none focus:border-crimson focus:ring-2 focus:ring-crimson/15 transition-all"
-                        />
-                        </div>
-
-                        <!-- Campo Email (Obbligatorio) -->
-                        <div>
-                        <label for="nl-email" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
-                            Indirizzo Email <span class="text-crimson">*</span>
-                        </label>
-                        <input
-                            type="email"
-                            id="nl-email"
-                            name="EMAIL"
-                            required
-                            placeholder="giulia@esempio.it"
-                            class="w-full px-4 py-3 rounded-xl bg-ivory border border-stone-300 text-charcoal placeholder-stone-400 text-sm focus:outline-none focus:border-crimson focus:ring-2 focus:ring-crimson/15 transition-all"
-                        />
-                        </div>
-                    </div>
-
-                    <!-- Casella Consenso GDPR (Obbligatoria, non pre-selezionata) -->
-                    <div class="pt-1">
-                        <label class="flex items-start gap-3 cursor-pointer select-none">
-                        <input
-                            type="checkbox"
-                            id="nl-gdpr"
-                            name="OPT_IN"
-                            required
-                            class="mt-1 w-4 h-4 rounded border-stone-300 text-crimson focus:ring-crimson accent-[#A61C24] cursor-pointer"
-                        />
-                        <span class="text-xs text-warmGray leading-relaxed">
-                            Acconsento a ricevere aggiornamenti sui concerti e sulle attività del Coro Polifonico Armonia Cremisi e dichiaro di aver letto l’<button type="button" onclick="openPrivacyModal()" class="text-crimson underline hover:text-crimson-dark font-medium cursor-pointer">Informativa sulla Privacy</button>. <span class="text-crimson font-semibold">*</span>
-                        </span>
-                        </label>
-                    </div>
-
-                    <!-- Messaggio di Errore Validazione -->
-                    <div id="nl-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs sm:text-sm text-red-800">
-                    </div>
-
-                    <!-- Pulsante Invio -->
-                    <div class="pt-2">
-                        <button
-                        type="submit"
-                        class="w-full bg-crimson hover:bg-crimson-dark text-white font-semibold text-sm sm:text-base py-3.5 px-6 rounded-full shadow-md hover:shadow-lg transition-all cursor-pointer"
-                        >
-                        Iscriviti alla Newsletter
-                        </button>
-                    </div>
-
-                    <p class="text-[11px] text-center text-stone-400">
-                        Gestione sicura tramite Brevo (server UE). Potrai disiscriverti in qualsiasi momento con un clic.
-                    </p>
-                    </form>
-
-                    <!-- Messaggio di Conferma Double Opt-In (Mostrato dopo invio valido) -->
-                    <div id="nl-success" class="hidden max-w-xl mx-auto text-center bg-crimson-light/60 border border-crimson-border rounded-2xl p-6 sm:p-8">
-                    <div class="w-12 h-12 rounded-full bg-crimson text-white flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                        </svg>
-                    </div>
-                    <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">
-                        Controlla la tua email per confermare l’iscrizione
-                    </h3>
-                    <p id="nl-success-text" class="text-sm text-warmGray leading-relaxed mb-5">
-                        Ti abbiamo inviato un messaggio di conferma (Double Opt-In). Clicca sul link contenuto nell’email per completare l’iscrizione alla newsletter del coro.
-                    </p>
-                    <button
-                        type="button"
-                        onclick="resetNewsletterForm()"
-                        class="text-xs font-semibold text-crimson hover:text-crimson-dark underline underline-offset-4 cursor-pointer"
-                    >
-                        Registra un altro indirizzo email
-                    </button>
-                    </div>
-
-                </div>
-                </div>
-
-            </div>
-            </section>
-        </main>
-
-        <!-- =========================================================
-            FOOTER CLASSICO
-        ========================================================== -->
-        <footer class="bg-charcoal text-stone-300 pt-16 pb-10 border-t border-stone-800">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-stone-800">
-                
-                <!-- Colonna 1: Identità -->
-                <div>
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="w-3 h-3 rounded-full bg-crimson"></span>
-                    <span class="font-serif text-2xl font-bold text-white">Armonia Cremisi</span>
-                </div>
-                <p class="text-sm text-stone-400 leading-relaxed">
-                    Coro Polifonico dedicato alla diffusione della musica corale dal Rinascimento ai giorni nostri. Un filo rosso di passione in ogni esecuzione.
-                </p>
-                </div>
-
-                <!-- Colonna 2: Navigazione Rapida -->
-                <div>
-                <h4 class="text-xs uppercase tracking-[0.2em] text-white font-semibold mb-4">
-                    Esplora
-                </h4>
-                <ul class="space-y-2.5 text-sm">
-                    <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
-                    <li><a href="#eventi" class="hover:text-white transition-colors">Calendario Eventi</a></li>
-                    <li><a href="#about" class="hover:text-white transition-colors">Il Coro e il Segno del Rosso</a></li>
-                    <li><a href="#newsletter" class="hover:text-white transition-colors">Newsletter</a></li>
-                </ul>
-                </div>
-
-                <!-- Colonna 3: Contatti e Sede Prove -->
-                <div>
-                <h4 class="text-xs uppercase tracking-[0.2em] text-white font-semibold mb-4">
-                    Contatti &amp; Prove
-                </h4>
-                <ul class="space-y-2.5 text-sm text-stone-400">
-                    <li>Prove settimanali: Martedì, ore 20:45</li>
-                    <li>Sala Parrocchiale San Marco, Milano</li>
-                    <li>Email: <a href="mailto:info@coroarmoniacremisi.it" class="text-stone-200 hover:text-white underline underline-offset-4">info@coroarmoniacremisi.it</a></li>
-                </ul>
-                </div>
-            </div>
-
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
-                <p>&copy; 2026 Coro Polifonico Armonia Cremisi. Tutti i diritti riservati.</p>
-                <div class="flex items-center gap-5">
-                <button type="button" onclick="openPrivacyModal()" class="hover:text-stone-300 underline underline-offset-4 cursor-pointer">
-                    Informativa sulla Privacy (GDPR)
-                </button>
-                </div>
-            </div>
-            </div>
-        </footer>
-
-        <!-- =========================================================
-            MODALE DETTAGLI EVENTO
-        ========================================================== -->
-        <div id="event-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-event-title">
-            <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-stone-200 animate-fadeIn">
-            <div class="h-1.5 bg-crimson w-full"></div>
-            <div class="p-6 sm:p-8">
-                <div class="flex items-start justify-between gap-4">
-                <div>
-                    <span id="modal-event-badge" class="inline-block text-xs uppercase tracking-wider font-semibold text-crimson mb-1">
-                    Prossimo Concerto
-                    </span>
-                    <h3 id="modal-event-title" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
-                    Titolo Concerto
-                    </h3>
-                </div>
-                <button
-                    type="button"
-                    onclick="closeEventModal()"
-                    aria-label="Chiudi finestra"
-                    class="p-2 rounded-full text-warmGray hover:bg-stone-100 hover:text-charcoal transition-colors cursor-pointer"
-                >
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-                </div>
-
-                <div class="mt-5 space-y-3 text-sm text-charcoal bg-ivory p-4 rounded-xl border border-stone-200/80">
-                <p><strong class="text-warmGray font-medium">Data e Ora:</strong> <span id="modal-event-datetime"></span></p>
-                <p><strong class="text-warmGray font-medium">Luogo:</strong> <span id="modal-event-location"></span></p>
-                <p><strong class="text-warmGray font-medium">Ingresso:</strong> <span id="modal-event-entry"></span></p>
-                </div>
-
-                <div class="mt-5">
-                <h4 class="text-xs uppercase tracking-wider font-bold text-charcoal mb-2">
-                    Programma di Sala &amp; Note
-                </h4>
-                <p id="modal-event-program" class="text-sm text-warmGray leading-relaxed"></p>
-                </div>
-
-                <div class="mt-7 flex flex-col sm:flex-row gap-3 justify-end">
-                <button
-                    type="button"
-                    onclick="closeEventModal()"
-                    class="px-5 py-2.5 rounded-full border border-stone-300 text-sm font-medium text-charcoal hover:bg-stone-100 transition-colors cursor-pointer"
-                >
-                    Chiudi
-                </button>
-                <button
-                    id="modal-remind-btn"
-                    type="button"
-                    onclick="closeEventModal(); scrollToNewsletter();"
-                    class="px-5 py-2.5 rounded-full bg-crimson hover:bg-crimson-dark text-white text-sm font-medium transition-colors cursor-pointer"
-                >
-                    Ricevi promemoria via Newsletter
-                </button>
-                </div>
-            </div>
-            </div>
+    <!-- 1. HERO -->
+    <section class="hero">
+      <div class="hero-overlay">
+        <div class="container">
+          <h1>CORO JUBILATE CITTÀ STUDI</h1>
+          <p class="hero-subtitle">La musica che unisce, la passione che risuona</p>
+          <a href="#eventi" class="btn btn-primary">Scopri i Concerti</a>
         </div>
+      </div>
+    </section>
 
-        <!-- =========================================================
-            MODALE INFORMATIVA PRIVACY (GDPR / BREVO)
-        ========================================================== -->
-        <div id="privacy-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-privacy-title">
-            <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-stone-200">
-            <div class="flex items-center justify-between mb-4">
-                <h3 id="modal-privacy-title" class="font-serif text-2xl font-bold text-charcoal">
-                Informativa sulla Privacy (Newsletter)
-                </h3>
-                <button
-                type="button"
-                onclick="closePrivacyModal()"
-                aria-label="Chiudi informativa privacy"
-                class="p-2 rounded-full text-warmGray hover:bg-stone-100 cursor-pointer"
-                >
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-                </button>
-            </div>
-            <div class="space-y-3 text-sm text-warmGray leading-relaxed">
-                <p>
-                Ai sensi del Regolamento (UE) 2016/679 (GDPR), i dati personali forniti (Nome e Indirizzo Email) sono trattati dal <strong class="text-charcoal">Coro Polifonico Armonia Cremisi</strong> esclusivamente per l’invio della newsletter informativa relativa ai concerti e alle iniziative culturali dell’associazione.
-                </p>
-                <p>
-                L’iscrizione avviene tramite procedura di <strong class="text-charcoal">Double Opt-In</strong> (conferma via email). Per la gestione tecnica degli invii utilizziamo la piattaforma <strong class="text-charcoal">Brevo (Sendinblue SAS)</strong>, con server situati nell’Unione Europea.
-                </p>
-                <p>
-                Puoi revocare il consenso e cancellare la tua iscrizione in qualsiasi momento cliccando sull’apposito link presente in fondo a ogni email ricevuta.
-                </p>
-            </div>
-            <div class="mt-6 text-right">
-                <button
-                type="button"
-                onclick="closePrivacyModal()"
-                class="px-6 py-2.5 rounded-full bg-crimson hover:bg-crimson-dark text-white text-sm font-medium cursor-pointer"
-                >
-                Ho capito
-                </button>
-            </div>
-            </div>
+    <!-- 2. CHI SIAMO -->
+    <section class="about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img
+            src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80"
+            alt="Il Coro Jubilate Città Studi in concerto"
+          />
         </div>
-    </body>
+        <div class="about-content">
+          <h2>Chi Siamo</h2>
+          <p>
+            Nato dalla passione per la musica vocale, il Coro Jubilate Città Studi
+            porta nei concerti la tradizione e l'emozione del canto corale, uniti
+            da uno stile sobrio e dal caratteristico accento rosso dei nostri costumi
+            di scena.
+          </p>
+          <a href="#eventi" class="btn btn-outline">Scopri i Concerti</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EVENTI -->
+    <section class="events-section" id="eventi">
+      <div class="container">
+        <h2>Prossimi Eventi ed Eventi Recenti</h2>
+        <!-- Le schede vengono inserite automaticamente da script.js leggendo eventi.json -->
+        <div id="eventi-container" class="events-grid">
+          <p class="loading-text">Caricamento eventi in corso...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3b. GALLERIA FOTOGRAFICA -->
+    <section class="gallery-section" id="galleria">
+      <div class="container">
+        <h2>Galleria Fotografica</h2>
+        <p class="gallery-subtitle">
+          Alcuni scatti dei nostri concerti, delle prove e dei momenti insieme.
+        </p>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <!-- Quando avrai la foto, sostituisci src con: "images/gallery/foto-1.jpg" -->
+            <img
+              src="https://placehold.co/800x600/e9e4dc/5a5550?text=Foto+1+-+Concerto+di+Natale"
+              alt="Concerto di Natale del Coro Jubilate Città Studi"
+              loading="lazy"
+            />
+            <figcaption>Concerto di Natale</figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <!-- Quando avrai la foto, sostituisci src con: "images/gallery/foto-2.jpg" -->
+            <img
+              src="https://placehold.co/800x600/e9e4dc/5a5550?text=Foto+2+-+Rassegna+d'Autunno"
+              alt="Esibizione durante la Rassegna d'Autunno"
+              loading="lazy"
+            />
+            <figcaption>Rassegna d'Autunno</figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <!-- Quando avrai la foto, sostituisci src con: "images/gallery/foto-3.jpg" -->
+            <img
+              src="https://placehold.co/800x600/e9e4dc/5a5550?text=Foto+3+-+Le+Prove"
+              alt="Momento delle prove corali"
+              loading="lazy"
+            />
+            <figcaption>Le nostre prove</figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <!-- Quando avrai la foto, sostituisci src con: "images/gallery/foto-4.jpg" -->
+            <img
+              src="https://placehold.co/800x600/e9e4dc/5a5550?text=Foto+4+-+Il+Coro"
+              alt="Foto di gruppo del Coro Jubilate Città Studi"
+              loading="lazy"
+            />
+            <figcaption>Il coro al completo</figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <!-- Quando avrai la foto, sostituisci src con: "images/gallery/foto-5.jpg" -->
+            <img
+              src="https://placehold.co/800x600/e9e4dc/5a5550?text=Foto+5+-+Dettagli+di+Scena"
+              alt="Particolare dei costumi di scena con accento rosso"
+              loading="lazy"
+            />
+            <figcaption>Dettagli di scena</figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <!-- Quando avrai la foto, sostituisci src con: "images/gallery/foto-6.jpg" -->
+            <img
+              src="https://placehold.co/800x600/e9e4dc/5a5550?text=Foto+6+-+Il+Direttore"
+              alt="Il direttore durante il concerto"
+              loading="lazy"
+            />
+            <figcaption>Il nostro Direttore</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. NEWSLETTER -->
+    <section class="newsletter-section" id="newsletter">
+      <div class="container newsletter-box">
+        <h2>Resta aggiornato sui nostri eventi</h2>
+        <p class="newsletter-subtitle">
+          Iscriviti alla newsletter del Coro Jubilate Città Studi per ricevere in
+          anteprima date e programmi dei concerti.
+        </p>
+
+        <!--
+          ================================================================
+          INTEGRAZIONE BREVO:
+          Quando hai creato il modulo su Brevo (Contatti > Moduli > Condividi),
+          puoi sostituire l'intero <form> qui sotto con il codice HTML o iFrame
+          generato da Brevo.
+          ================================================================
+        -->
+        <form id="newsletter-form" class="newsletter-form">
+          <div class="form-row">
+            <input
+              type="email"
+              id="newsletter-email"
+              placeholder="La tua email"
+              required
+              aria-label="Indirizzo email"
+            />
+            <button type="submit" class="btn btn-primary">Iscriviti</button>
+          </div>
+          <label class="gdpr-label">
+            <input type="checkbox" id="gdpr-consent" required />
+            <span>
+              Accetto di ricevere aggiornamenti sui concerti del Coro Jubilate Città Studi
+              e dichiaro di aver letto l'<a href="#privacy">Informativa sulla Privacy (GDPR)</a>.
+            </span>
+          </label>
+          <p id="newsletter-feedback" class="feedback-message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Coro Jubilate Città Studi · Tutti i diritti riservati</p>
+    </div>
+  </footer>
+
+  <!-- FINESTRA MODALE PER I DETTAGLI DEL CONCERTO -->
+  <div id="evento-modal" class="modal" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-titolo">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Chiudi">×</button>
+      <span id="modal-badge" class="badge"></span>
+      <h3 id="modal-titolo"></h3>
+      <p id="modal-data" class="modal-meta"></p>
+      <p id="modal-luogo" class="modal-meta"></p>
+      <p id="modal-programma" class="modal-desc"></p>
+      <p id="modal-ingresso" class="modal-ingresso"></p>
+    </div>
+  </div>
+
+  <!-- Collegamento al file JavaScript separato -->
+  <script src="script.js"></script>
+</body>
 </html>
