@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dettaglio Concerto - Coro Jubilate Città Studi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <a href="index.html" style="color: inherit; text-decoration: none; display: flex; align-items: center; gap: 0.5rem;">
+        <span class="logo-symbol">𝄞</span>
+        <span class="logo-text">Jubilate Città Studi</span>
+      </a>
+    </div>
+
+    <button
+      type="button"
+      class="hamburger"
+      id="hamburger-btn"
+      aria-label="Apri menu di navigazione"
+      aria-expanded="false"
+      aria-controls="nav-links"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-links" id="nav-links" aria-label="Navigazione principale">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#eventi">Eventi</a>
+      <a href="index.html#galleria">Galleria Fotografica</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#newsletter">Newsletter</a>
+    </nav>
+  </header>
+
+  <!-- CONTENUTO PRINCIPALE DEL CONCERTO -->
+  <main class="event-detail-page">
+    <div class="container">
+      <a href="index.html#eventi" class="back-link">← Torna a tutti gli eventi</a>
+
+      <article id="evento-dettaglio" class="event-detail-card">
+        <p class="loading-text">Caricamento dettagli del concerto...</p>
+      </article>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Coro Jubilate Città Studi · Tutti i diritti riservati</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
